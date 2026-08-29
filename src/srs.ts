@@ -106,12 +106,18 @@ export function sectionStats(cards: Card[], state: ProgressState, now = new Date
   })
 }
 
-/** Cards you keep getting wrong: seen at least once, ranked by lapses then low mastery. */
+/**
+ * Cards you keep getting wrong: anything you have missed, plus cards still scoring low after a
+ * couple of reviews. A single correct answer is not enough evidence to call a card weak.
+ */
 export function weakestCards(cards: Card[], state: ProgressState, limit = 10): Card[] {
   return cards
     .filter((card) => (state.cards[card.id]?.reviews ?? 0) > 0)
     .map((card) => ({ card, progress: state.cards[card.id] }))
-    .filter(({ progress }) => progress.lapses > 0 || masteryScore(progress) < 60)
+    .filter(
+      ({ progress }) =>
+        progress.lapses > 0 || (progress.reviews >= 2 && masteryScore(progress) < 60),
+    )
     .sort((a, b) => {
       const byLapses = b.progress.lapses - a.progress.lapses
       if (byLapses !== 0) return byLapses

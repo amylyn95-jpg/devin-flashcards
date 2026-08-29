@@ -99,6 +99,12 @@ describe('progress analytics', () => {
     expect(weak.map((card) => card.id)).toEqual([first.id, second.id])
   })
 
+  it('does not flag a card answered correctly once', () => {
+    const [first] = deck.cards
+    const cards = { [first.id]: review(newProgress(now), 'good', now) }
+    expect(weakestCards(deck.cards, stateWith(cards))).toEqual([])
+  })
+
   it('reports per-section mastery and due counts', () => {
     const stats = sectionStats(deck.cards, stateWith({}), now)
     expect(stats).toHaveLength(deck.sections.length)
