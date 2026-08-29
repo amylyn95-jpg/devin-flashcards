@@ -1,0 +1,694 @@
+{
+  "title": "Devin Flashcards — Sales Navigation",
+  "generatedFrom": "deck-source.md",
+  "sections": [
+    "Core Thesis",
+    "Competitive",
+    "Fusion / Multi-model",
+    "Multi-agent",
+    "Multi-player",
+    "DeepWiki / Context",
+    "Knowledge / Playbooks",
+    "Devbox / Environment",
+    "Devin Review",
+    "Use Cases",
+    "Value / Proof",
+    "Buyers",
+    "Objections",
+    "Pilot",
+    "Your Universal Rescue Cards",
+    "The 10 Reframes"
+  ],
+  "cards": [
+    {
+      "id": "card-1",
+      "section": "Core Thesis",
+      "number": 1,
+      "front": "What problem does Devin solve?",
+      "answer": "Engineering organizations have finite high-value capacity split between building what’s next and maintaining everything that already exists. Devin helps move bounded engineering work off that scarce human execution queue.",
+      "remember": "Finite people, infinite backlog.",
+      "redirect": "“What class of engineering work consistently gets pushed behind roadmap priorities?”",
+      "why": "Move them from AI tooling to capacity constraint."
+    },
+    {
+      "id": "card-2",
+      "section": "Core Thesis",
+      "number": 2,
+      "front": "What is Devin?",
+      "answer": "An autonomous software-engineering agent that can inspect a codebase, operate in a development environment, make changes, build, test, debug and return reviewable work.",
+      "remember": "Inspect → change → test → debug → PR.",
+      "redirect": "“Which parts of that loop are your engineers still personally driving today?”",
+      "why": "Expose where the incumbent still requires human execution."
+    },
+    {
+      "id": "card-3",
+      "section": "Core Thesis",
+      "number": 3,
+      "front": "What is the real value metric?",
+      "answer": "More accepted engineering work per unit of human attention and cost.",
+      "remember": "Not LOC. Not tokens. Not AI usage.",
+      "redirect": "“How are you measuring value from your coding agents today?”",
+      "why": "Move them from usage metrics → outcome economics."
+    },
+    {
+      "id": "card-4",
+      "section": "Competitive",
+      "number": 4,
+      "front": "“We already have Claude Code.”",
+      "answer": "“Makes sense. Claude is extremely capable. What I’d want to understand is how much work has actually moved out of the human execution queue versus where engineers are still actively driving the session.”",
+      "remember": "Never fight Claude on model quality.",
+      "redirect": "“What classes of work have you genuinely been able to delegate end-to-end?”",
+      "why": "Move from great developer tool → actual engineering capacity."
+    },
+    {
+      "id": "card-5",
+      "section": "Competitive",
+      "number": 5,
+      "front": "“Claude can already do long-running autonomous work.”",
+      "answer": "“Absolutely. I don’t think the question anymore is whether Claude can complete meaningful engineering work. It’s whether that success is repeatable, governable and scalable across the organization.”",
+      "remember": "Capability ≠ operating model.",
+      "redirect": "“When one of your best engineers gets a workflow working really well, how does the rest of the organization inherit that?”",
+      "why": "Bridge to Knowledge + Playbooks + orchestration."
+    },
+    {
+      "id": "card-6",
+      "section": "Competitive",
+      "number": 6,
+      "front": "“We already have Codex.”",
+      "answer": "“Absolutely. Codex is a serious agent platform. I’d compare the two on your actual workload rather than feature checklists.”",
+      "remember": "Never pretend Codex is just code generation.",
+      "redirect": "“How much human intervention is still required to scope, supervise and reconcile the work?”",
+      "why": "Move from agent capability → orchestration burden."
+    },
+    {
+      "id": "card-7",
+      "section": "Competitive",
+      "number": 7,
+      "front": "“Codex already does parallel agents.”",
+      "answer": "“It does. Parallelism itself is quickly becoming table stakes.”",
+      "remember": "Do not claim Devin uniquely has multi-agent.",
+      "redirect": "“Who is decomposing the work, deciding what can run independently, managing failures and combining the outputs?”",
+      "why": "Move from multiple agents → managed multi-agent execution."
+    },
+    {
+      "id": "card-8",
+      "section": "Competitive",
+      "number": 8,
+      "front": "“We already standardized on GitHub Copilot.”",
+      "answer": "“I’d expect you to. The interesting question is what work still isn’t getting done despite that investment.”",
+      "remember": "Don’t attack Microsoft/GitHub distribution.",
+      "redirect": "“What still sits in the backlog with Copilot broadly deployed?”",
+      "why": "Move from license adoption → unresolved capacity problem."
+    },
+    {
+      "id": "card-9",
+      "section": "Competitive",
+      "number": 9,
+      "front": "“All the vendors look the same now.”",
+      "answer": "“At the demo level, they’re converging quickly. I’d evaluate them operationally.”\n\nCompare:\n\n* completion\n* intervention\n* quality\n* repeatability\n* scale\n* cost",
+      "remember": "Feature parity is not outcome parity.",
+      "redirect": "“What would one of these platforms have to do materially better than your incumbent for you to care?”",
+      "why": "Make the buyer define your differentiation criteria."
+    },
+    {
+      "id": "card-10",
+      "section": "Fusion / Multi-model",
+      "number": 10,
+      "front": "What is Fusion architecture?",
+      "answer": "Fusion is Devin’s multi-model approach: a frontier main agent can work alongside a lower-cost sidekick agent, dynamically delegating suitable work while retaining higher-end reasoning where needed.",
+      "remember": "Senior engineer + capable junior.",
+      "redirect": "“How are you thinking about model economics today: cost per token, or total cost to complete the task?”",
+      "why": "Move from model price → engineering outcome economics."
+    },
+    {
+      "id": "card-11",
+      "section": "Fusion / Multi-model",
+      "number": 11,
+      "front": "Why is Fusion important?",
+      "answer": "Because not every step in a software task deserves the most expensive model. The challenge is using cheaper intelligence without losing quality when the task suddenly becomes hard.",
+      "remember": "Don’t pay neurosurgeon rates for paperwork.",
+      "redirect": "“Where are you seeing agent cost spike today without a corresponding increase in value?”",
+      "why": "Create urgency around price-performance optimization."
+    },
+    {
+      "id": "card-12",
+      "section": "Fusion / Multi-model",
+      "number": 12,
+      "front": "Why not just route the whole task to a cheaper model?",
+      "answer": "Because task difficulty changes during execution. Something simple can expose a hard architectural or debugging decision midway through.",
+      "remember": "Complexity is late-binding.",
+      "redirect": "“How often do your seemingly simple engineering tickets turn into something materially harder once someone gets into the code?”",
+      "why": "Make dynamic routing feel like an engineering reality, not architecture trivia."
+    },
+    {
+      "id": "card-13",
+      "section": "Fusion / Multi-model",
+      "number": 13,
+      "front": "What cost proof should I remember about Fusion?",
+      "answer": "Cognition has reported up to roughly 60% lower cost at similar frontier-level performance on its updated FrontierCode benchmark, depending on the task/comparison.",
+      "remember": "Say “up to” and “on Cognition’s benchmark.”",
+      "redirect": "“If performance stayed comparable, how meaningful would reducing agent compute cost by that magnitude be at your scale?”",
+      "why": "Move architecture into enterprise economics."
+    },
+    {
+      "id": "card-14",
+      "section": "Fusion / Multi-model",
+      "number": 14,
+      "front": "Why is multi-model strategically important?",
+      "answer": "Because the customer shouldn’t have to build their long-term engineering operating model around whichever foundation model leads this quarter.",
+      "remember": "Harness > one model.",
+      "redirect": "“How comfortable are you making a multi-year engineering strategy dependent on one model vendor?”",
+      "why": "Move them from model allegiance → durable architecture."
+    },
+    {
+      "id": "card-15",
+      "section": "Multi-agent",
+      "number": 15,
+      "front": "What are Managed Devins?",
+      "answer": "A coordinator Devin can decompose a larger workload and spin up child Devins in isolated environments to work in parallel.",
+      "remember": "Manager Devin + worker Devins.",
+      "redirect": "“Where do you have work that could be broken into 20, 50 or 100 independent tasks?”",
+      "why": "Move from single-task acceleration → organizational throughput."
+    },
+    {
+      "id": "card-16",
+      "section": "Multi-agent",
+      "number": 16,
+      "front": "What does the coordinator actually do?",
+      "answer": "It can scope work, launch child sessions, monitor progress, send instructions, track consumption, stop bad sessions and compile results.",
+      "remember": "Not “20 tabs.” Think orchestration.",
+      "redirect": "“Who does that coordination work for your agents today?”",
+      "why": "Expose hidden senior-engineer overhead."
+    },
+    {
+      "id": "card-17",
+      "section": "Multi-agent",
+      "number": 17,
+      "front": "Why does multi-agent matter economically?",
+      "answer": "Because many hours of engineering execution can happen concurrently during the same human elapsed hour.",
+      "remember": "Decouple agent-hours from human-hours.",
+      "redirect": "“What work today is serial only because humans are the execution bottleneck?”",
+      "why": "Help them see a different production model."
+    },
+    {
+      "id": "card-18",
+      "section": "Multi-agent",
+      "number": 18,
+      "front": "When does multi-agent NOT work well?",
+      "answer": "When tasks are tightly coupled, ambiguous, conflict-prone or difficult to verify independently.",
+      "remember": "More agents can create more chaos.",
+      "redirect": "“Which parts of this workload can be cleanly isolated?”",
+      "why": "Qualify honestly and build credibility."
+    },
+    {
+      "id": "card-19",
+      "section": "Multi-player",
+      "number": 19,
+      "front": "What does multi-player mean?",
+      "answer": "The future model is not one engineer paired with one AI. It is humans collaborating with and supervising multiple agents across shared engineering work.",
+      "remember": "Human team + agent team.",
+      "redirect": "“If your engineers were supervising five workstreams instead of executing one, what would need to change in planning and review?”",
+      "why": "Move from tool adoption → operating model redesign."
+    },
+    {
+      "id": "card-20",
+      "section": "Multi-player",
+      "number": 20,
+      "front": "Why does this matter against Claude/Codex?",
+      "answer": "Because the enterprise challenge increasingly becomes managing agent work across teams, not merely giving each developer access to a capable model.",
+      "remember": "Individual AI productivity → organizational AI capacity.",
+      "redirect": "“Where do your current agent workflows still depend heavily on individual power users?”",
+      "why": "Expose dependence on AI-skilled individuals."
+    },
+    {
+      "id": "card-21",
+      "section": "DeepWiki / Context",
+      "number": 21,
+      "front": "What is DeepWiki?",
+      "answer": "DeepWiki automatically indexes and explains repositories, creating navigable documentation and code-grounded Q&A around the codebase.",
+      "remember": "Map of the codebase.",
+      "redirect": "“How much time do engineers spend figuring out how unfamiliar or legacy systems work before they can safely change them?”",
+      "why": "Reveal code comprehension as hidden capacity drain."
+    },
+    {
+      "id": "card-22",
+      "section": "DeepWiki / Context",
+      "number": 22,
+      "front": "Why is DeepWiki strategically important?",
+      "answer": "Because writing code is often not the hard part. Understanding a large unfamiliar system can consume more time than the eventual change.",
+      "remember": "Sometimes finding the two lines is harder than editing them.",
+      "redirect": "“Where does onboarding into unfamiliar code slow delivery today?”",
+      "why": "Expand the conversation beyond coding speed."
+    },
+    {
+      "id": "card-23",
+      "section": "DeepWiki / Context",
+      "number": 23,
+      "front": "What is Ask Devin?",
+      "answer": "A way to interrogate and explore the codebase, investigate issues and scope work before launching execution.",
+      "remember": "Ask = investigate. Devin = execute.",
+      "redirect": "“How much senior-engineer time goes into scoping work enough that someone else can execute it?”",
+      "why": "Reveal planning/scoping as another capacity constraint."
+    },
+    {
+      "id": "card-24",
+      "section": "DeepWiki / Context",
+      "number": 24,
+      "front": "DeepWiki vs Ask Devin?",
+      "answer": "DeepWiki = map.\nAsk Devin = interactive guide through the map.",
+      "remember": "Map vs tour guide.",
+      "redirect": "“Is your bigger problem finding existing knowledge or turning it into an executable task?”",
+      "why": "Determine which context problem they actually have."
+    },
+    {
+      "id": "card-25",
+      "section": "Knowledge / Playbooks",
+      "number": 25,
+      "front": "What is Knowledge?",
+      "answer": "Reusable organizational context Devin can apply across sessions: standards, internal tools, architecture, testing conventions, recurring issues, deployment guidance.",
+      "remember": "What Devin should know about us.",
+      "redirect": "“How much agent performance today depends on individual engineers knowing exactly what context to provide?”",
+      "why": "Move from personal expertise → institutionalized context."
+    },
+    {
+      "id": "card-26",
+      "section": "Knowledge / Playbooks",
+      "number": 26,
+      "front": "What is a Playbook?",
+      "answer": "A reusable procedure for executing a recurring engineering task.",
+      "remember": "How Devin should do this job.",
+      "redirect": "“When someone figures out the perfect way to execute this task with an agent, how do you make that repeatable for everyone else?”",
+      "why": "Move from one successful session → reusable organizational capability."
+    },
+    {
+      "id": "card-27",
+      "section": "Knowledge / Playbooks",
+      "number": 27,
+      "front": "Knowledge vs Playbook?",
+      "answer": "Knowledge = what Devin knows.\nPlaybook = what Devin does.",
+      "remember": "Know vs do.",
+      "redirect": "“Which is the bigger gap today: agents lacking context, or teams lacking a standardized procedure?”",
+      "why": "Diagnose before pitching both."
+    },
+    {
+      "id": "card-28",
+      "section": "Devbox / Environment",
+      "number": 28,
+      "front": "What is a Devbox?",
+      "answer": "An isolated virtual development environment where Devin actually executes work with the repo, shell, browser and tooling.",
+      "remember": "Virtual engineer laptop.",
+      "redirect": "“How often does agent work fail today because the environment, dependencies or tooling aren’t configured correctly?”",
+      "why": "Move from model intelligence → engineering infrastructure."
+    },
+    {
+      "id": "card-29",
+      "section": "Devbox / Environment",
+      "number": 29,
+      "front": "Brain vs Devbox?",
+      "answer": "Brain thinks / orchestrates. Devbox executes.",
+      "remember": "Brain = engineer. Devbox = laptop.",
+      "redirect": "“Is your architecture concern more about where reasoning happens or where code actually executes?”",
+      "why": "Separate security/data concerns cleanly."
+    },
+    {
+      "id": "card-30",
+      "section": "Devin Review",
+      "number": 30,
+      "front": "What is Devin Review?",
+      "answer": "A review layer designed to help engineers understand large diffs, inspect changes and catch issues efficiently.",
+      "remember": "Scale judgment with code supply.",
+      "redirect": "“If your agents doubled PR volume tomorrow, what happens to the review queue?”",
+      "why": "Make them discover the downstream bottleneck."
+    },
+    {
+      "id": "card-31",
+      "section": "Devin Review",
+      "number": 31,
+      "front": "Why is Review strategically important?",
+      "answer": "Because if AI increases code production but human review becomes equally more expensive, you haven’t created net capacity.",
+      "remember": "Moved bottleneck ≠ solved bottleneck.",
+      "redirect": "“How are you measuring review effort as part of agent ROI?”",
+      "why": "Expand ROI from coding time to end-to-end human attention."
+    },
+    {
+      "id": "card-32",
+      "section": "Use Cases",
+      "number": 32,
+      "front": "Why are migrations ideal Devin work?",
+      "answer": "They are often large, repetitive, testable and decomposable across many services/files.",
+      "remember": "Pattern × scale.",
+      "redirect": "“What modernization program keeps getting pushed because nobody wants to dedicate the engineering capacity?”",
+      "why": "Find a real high-volume opportunity."
+    },
+    {
+      "id": "card-33",
+      "section": "Use Cases",
+      "number": 33,
+      "front": "Why are Java upgrades painful?",
+      "answer": "Because they can affect APIs, dependencies, frameworks, build tooling, tests and runtime behavior across many applications.",
+      "remember": "Not “17 → 21.” It’s an ecosystem upgrade.",
+      "redirect": "“How many services are sitting on versions you know you’ll eventually need to migrate?”",
+      "why": "Turn one upgrade into portfolio-level debt."
+    },
+    {
+      "id": "card-34",
+      "section": "Use Cases",
+      "number": 34,
+      "front": "Why are CVEs a strong use case?",
+      "answer": "A single vulnerability can create urgent mandatory remediation work across many repos at once.",
+      "remember": "Unplanned work at scale.",
+      "redirect": "“What happens operationally when one critical vulnerability hits 100 repositories?”",
+      "why": "Get them to describe tiger teams, disruption and backlog impact."
+    },
+    {
+      "id": "card-35",
+      "section": "Use Cases",
+      "number": 35,
+      "front": "Why is unit-test coverage a good workload?",
+      "answer": "It’s valuable but repeatedly deprioritized behind feature delivery, creating accumulated test debt.",
+      "remember": "Important, rarely urgent.",
+      "redirect": "“What quality work do your teams know they should do but rarely have the capacity to prioritize?”",
+      "why": "Find necessary work that is perpetually deferred."
+    },
+    {
+      "id": "card-36",
+      "section": "Value / Proof",
+      "number": 36,
+      "front": "What Devin efficiency number should I know?",
+      "answer": "Cognition says effective enterprise Devin workloads can produce roughly 6–12x efficiency gains on appropriate work classes.",
+      "remember": "Do NOT say every engineer becomes 12x faster.",
+      "redirect": "“What workload here is repetitive enough that a multiple like that would materially change the economics?”",
+      "why": "Tie proof to relevant workload, not generic hype."
+    },
+    {
+      "id": "card-37",
+      "section": "Value / Proof",
+      "number": 37,
+      "front": "What is the Nubank proof point?",
+      "answer": "On a large legacy ETL migration, Cognition reports roughly 8–12x engineering efficiency and 20x+ cost savings on delegated migration scope.",
+      "remember": "Massive repetitive modernization.",
+      "redirect": "“Do you have anything analogous: necessary migration work that could absorb hundreds or thousands of engineering hours?”",
+      "why": "Translate case study into their estate."
+    },
+    {
+      "id": "card-38",
+      "section": "Value / Proof",
+      "number": 38,
+      "front": "What speed proof should I remember?",
+      "answer": "Cognition reported a representative Nubank migration subtask improving from roughly 40 minutes to 10 minutes after optimizing the workflow.",
+      "remember": "Use as a workflow example, not blanket SLA.",
+      "redirect": "“How much of your current engineering work follows the same repeatable pattern once you get the first few examples right?”",
+      "why": "Connect speed improvement to repeatability."
+    },
+    {
+      "id": "card-39",
+      "section": "Value / Proof",
+      "number": 39,
+      "front": "What test-coverage proof should I know?",
+      "answer": "In a Cognition tutorial, Devin increased function coverage from roughly 29% to 57% in under ten minutes on the example application.",
+      "remember": "Illustrative demo, not universal claim.",
+      "redirect": "“How much testing debt do you have where the definition of done is already very clear?”",
+      "why": "Find objective, verifiable work."
+    },
+    {
+      "id": "card-40",
+      "section": "Buyers",
+      "number": 40,
+      "front": "What does the Developer care about?",
+      "answer": "They are thinking:\n\n“Will this actually save me work or make me babysit bad code?”",
+      "remember": "Trust + time back.",
+      "redirect": "“What would an agent have to reliably remove from your plate before you’d actively ask to use it?”",
+      "why": "Make the developer define adoption criteria."
+    },
+    {
+      "id": "card-41",
+      "section": "Buyers",
+      "number": 41,
+      "front": "What does the VP Engineering care about?",
+      "answer": "They care about throughput, backlog, quality, cycle time, review load and team adoption.",
+      "remember": "Find the queue.",
+      "redirect": "“Where does work pile up despite having capable engineers and good tooling?”",
+      "why": "Queues reveal capacity constraints."
+    },
+    {
+      "id": "card-42",
+      "section": "Buyers",
+      "number": 42,
+      "front": "What does the CTO care about?",
+      "answer": "They care about engineering leverage, modernization, roadmap velocity and economics.",
+      "remember": "Strategic capacity.",
+      "redirect": "“If you had another 20% of effective engineering capacity tomorrow, where would you deploy it?”",
+      "why": "Reveal value before discussing product."
+    },
+    {
+      "id": "card-43",
+      "section": "Buyers",
+      "number": 43,
+      "front": "What does the CIO care about?",
+      "answer": "They care about enterprise deployment, governance, identity, networking, integrations, economics and standardization.",
+      "remember": "Scale + control.",
+      "redirect": "“Where does your current AI coding estate become hard to operationalize or govern?”",
+      "why": "Move from local adoption to enterprise architecture."
+    },
+    {
+      "id": "card-44",
+      "section": "Buyers",
+      "number": 44,
+      "front": "What does the CISO care about?",
+      "answer": "They care about blast radius.\n\nThink:\n\n* access\n* action\n* environment\n* authority\n* audit",
+      "remember": "Do not reassure generically.",
+      "redirect": "“Which boundary matters most: what Devin can see, what it can do, where it executes, or what it can authorize?”",
+      "why": "Turn “AI security” into a specific technical requirement."
+    },
+    {
+      "id": "card-45",
+      "section": "Objections",
+      "number": 45,
+      "front": "“Our developers can do it better.”",
+      "answer": "“I would hope so. The question isn’t whether they can. It’s whether that’s the highest-value use of the engineers you have.”",
+      "remember": "Can → should.",
+      "redirect": "“What would they be doing instead?”",
+      "why": "Move to opportunity cost."
+    },
+    {
+      "id": "card-46",
+      "section": "Objections",
+      "number": 46,
+      "front": "“Our codebase is too complex.”",
+      "answer": "“It may be. What specifically makes it difficult?”",
+      "remember": "“Complex” hides multiple objections.",
+      "redirect": "“Is it the architecture, proprietary tooling, environment, dependencies, documentation or security boundaries?”",
+      "why": "Convert vague resistance into testable requirements."
+    },
+    {
+      "id": "card-47",
+      "section": "Objections",
+      "number": 47,
+      "front": "“Agents hallucinate.”",
+      "answer": "“They can. That’s why I wouldn’t judge an agent by whether it confidently generates code. I’d judge whether the work survives build, test, CI and review.”",
+      "remember": "Confidence ≠ evidence.",
+      "redirect": "“How do you determine whether human-written code is safe to merge today?”",
+      "why": "Move from requiring AI perfection to using existing engineering verification."
+    },
+    {
+      "id": "card-48",
+      "section": "Objections",
+      "number": 48,
+      "front": "“The bottleneck isn’t coding.”",
+      "answer": "“I agree. Where is it?”",
+      "remember": "One of your strongest answers.",
+      "redirect": "Depending on answer:\n\n* comprehension → DeepWiki\n* scoping → Ask Devin\n* context → Knowledge\n* repetitive work → Playbooks\n* volume → Managed Devins\n* review → Devin Review",
+      "why": "Let the buyer tell you which platform component matters."
+    },
+    {
+      "id": "card-49",
+      "section": "Objections",
+      "number": 49,
+      "front": "“Security will never approve it.”",
+      "answer": "“What tends to be underneath that concern for your team?”",
+      "remember": "Generic fear → specific architecture.",
+      "redirect": "“Source-code processing, credentials, network access, data retention, agent permissions or production authority?”",
+      "why": "Find the actual blocker."
+    },
+    {
+      "id": "card-50",
+      "section": "Objections",
+      "number": 50,
+      "front": "“Why wouldn’t we build this ourselves?”",
+      "answer": "“You absolutely could. The question is which layer you want your engineers owning.”",
+      "remember": "Internal build has opportunity cost too.",
+      "redirect": "“Do you want your platform team maintaining model routing, agent orchestration, environments, evaluation and review infrastructure — or working on your differentiated stack?”",
+      "why": "Reframe build-vs-buy around scarce engineering resources."
+    },
+    {
+      "id": "card-51",
+      "section": "Pilot",
+      "number": 51,
+      "front": "What should the pilot prove?",
+      "answer": "Not that Devin can make one impressive PR.\n\nIt should prove a repeatable work class can be completed with acceptable:\n\n* quality\n* speed\n* human intervention\n* review\n* cost",
+      "remember": "Capability → capacity.",
+      "redirect": "“What workload is representative enough that if Devin succeeds repeatedly, it actually changes your view?”",
+      "why": "Get to meaningful proof."
+    },
+    {
+      "id": "card-52",
+      "section": "Pilot",
+      "number": 52,
+      "front": "What are the five pilot metrics?",
+      "answer": "1. completion\n2. elapsed time\n3. human intervention/review\n4. quality\n5. cost",
+      "remember": "Finish. Fast. Human. Good. Cheap.",
+      "redirect": "“Which of those would determine whether you expanded this?”",
+      "why": "Align evaluation to buying criteria early."
+    },
+    {
+      "id": "card-53",
+      "section": "Pilot",
+      "number": 53,
+      "front": "One PR vs 50 PRs?",
+      "answer": "One PR proves capability. Fifty repeatable successful outcomes with bounded intervention start proving capacity.",
+      "remember": "Repetition matters.",
+      "redirect": "“What high-volume workload would let us test repeatability rather than just capability?”",
+      "why": "Push toward scale proof."
+    },
+    {
+      "id": "card-54",
+      "section": "Your Universal Rescue Cards",
+      "number": 54,
+      "front": "I don’t know the competitor detail.",
+      "answer": "“I don’t want to misrepresent their current capability.”",
+      "remember": "Never bluff fast-moving AI products.",
+      "redirect": "“How are you using it today, and where do engineers still need to step in?”",
+      "why": "Return to their experience and actual gap."
+    },
+    {
+      "id": "card-55",
+      "section": "Your Universal Rescue Cards",
+      "number": 55,
+      "front": "I don’t know the architecture detail.",
+      "answer": "“I don’t want to invent the implementation detail.”",
+      "remember": "Precision beats bluffing.",
+      "redirect": "“Is the question primarily about performance, security or data boundaries?”",
+      "why": "Figure out what actually matters before escalating technical detail."
+    },
+    {
+      "id": "card-56",
+      "section": "Your Universal Rescue Cards",
+      "number": 56,
+      "front": "“Can Devin do X?”",
+      "answer": "Don’t reflexively say yes.",
+      "remember": "Turn feature questions into outcome definitions.",
+      "redirect": "“What does successful completion of X actually entail in your environment?”",
+      "why": "Clarify whether it is bounded, permissioned and verifiable."
+    },
+    {
+      "id": "card-57",
+      "section": "Your Universal Rescue Cards",
+      "number": 57,
+      "front": "Complete curveball",
+      "answer": "“Let me make sure I’m solving the right problem.”",
+      "remember": "Return to business issue.",
+      "redirect": "“What’s the underlying concern behind the question?”",
+      "why": "They may be testing something entirely different from what they literally asked."
+    },
+    {
+      "id": "reframe-1",
+      "section": "The 10 Reframes",
+      "number": 1,
+      "front": "Reframe: \"We have AI coding.\"",
+      "answer": "Reframe to: Has it changed engineering capacity?",
+      "remember": null,
+      "redirect": "“What work have humans actually stopped doing?”",
+      "why": null
+    },
+    {
+      "id": "reframe-2",
+      "section": "The 10 Reframes",
+      "number": 2,
+      "front": "Reframe: \"Claude/Codex is the best model.\"",
+      "answer": "Reframe to: How reliably does intelligence become accepted work?",
+      "remember": null,
+      "redirect": "“What does it take to turn that model into completed work in your environment?”",
+      "why": null
+    },
+    {
+      "id": "reframe-3",
+      "section": "The 10 Reframes",
+      "number": 3,
+      "front": "Reframe: \"We can run multiple agents.\"",
+      "answer": "Reframe to: Who orchestrates them?",
+      "remember": null,
+      "redirect": "“Who decomposes, supervises and reconciles the work?”",
+      "why": null
+    },
+    {
+      "id": "reframe-4",
+      "section": "The 10 Reframes",
+      "number": 4,
+      "front": "Reframe: \"One engineer gets great results.\"",
+      "answer": "Reframe to: Can the organization reproduce them?",
+      "remember": null,
+      "redirect": "“How does everyone else inherit that successful workflow?”",
+      "why": null
+    },
+    {
+      "id": "reframe-5",
+      "section": "The 10 Reframes",
+      "number": 5,
+      "front": "Reframe: \"Tokens are cheap.\"",
+      "answer": "Reframe to: Human intervention may not be.",
+      "remember": null,
+      "redirect": "“What is your total cost per accepted outcome?”",
+      "why": null
+    },
+    {
+      "id": "reframe-6",
+      "section": "The 10 Reframes",
+      "number": 6,
+      "front": "Reframe: \"AI creates more code.\"",
+      "answer": "Reframe to: Review may become the constraint.",
+      "remember": null,
+      "redirect": "“Who reviews all of it?”",
+      "why": null
+    },
+    {
+      "id": "reframe-7",
+      "section": "The 10 Reframes",
+      "number": 7,
+      "front": "Reframe: \"Engineers can do this.\"",
+      "answer": "Reframe to: Should they?",
+      "remember": null,
+      "redirect": "“What would they be doing instead?”",
+      "why": null
+    },
+    {
+      "id": "reframe-8",
+      "section": "The 10 Reframes",
+      "number": 8,
+      "front": "Reframe: \"Our codebase is too complex.\"",
+      "answer": "Reframe to: Which specific constraint matters?",
+      "remember": null,
+      "redirect": "“What part breaks the normal pattern?”",
+      "why": null
+    },
+    {
+      "id": "reframe-9",
+      "section": "The 10 Reframes",
+      "number": 9,
+      "front": "Reframe: \"Agent security is scary.\"",
+      "answer": "Reframe to: Which boundary is actually risky?",
+      "remember": null,
+      "redirect": "“What can it see, do or authorize that worries you?”",
+      "why": null
+    },
+    {
+      "id": "reframe-10",
+      "section": "The 10 Reframes",
+      "number": 10,
+      "front": "Reframe: \"Show me Devin.\"",
+      "answer": "Reframe to: Show me whether it changes our business.",
+      "remember": null,
+      "redirect": "“What would have to be true after a pilot for this to matter?”",
+      "why": null
+    }
+  ]
+}
