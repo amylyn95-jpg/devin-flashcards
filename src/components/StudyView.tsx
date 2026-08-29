@@ -112,7 +112,8 @@ export function StudyView({ session, state, onGrade, onDone }: Props) {
 
         {revealed && (
           <div className="answer">
-            <Field label="Answer" value={card.answer} />
+            {card.explanation && <Field label="Explanation" value={card.explanation} />}
+            <Field label="Answer — say this" value={card.answer} />
             {card.remember && <Field label="Remember" value={card.remember} />}
             {card.redirect && <Field label="Redirect" value={card.redirect} />}
             {card.why && <Field label="Why" value={card.why} />}

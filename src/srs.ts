@@ -73,11 +73,23 @@ export function masteryScore(progress: CardProgress | undefined): number {
   return Math.round((streakScore * 0.6 + accuracy * 0.4) * 100)
 }
 
+/** Answered right at least twice in a row and scoring well: safe to call "finished". */
+export const MASTERY_THRESHOLD = 80
+
+export function isMastered(progress: CardProgress | undefined): boolean {
+  return masteryScore(progress) >= MASTERY_THRESHOLD
+}
+
+export function masteredCards(cards: Card[], state: ProgressState): Card[] {
+  return cards.filter((card) => isMastered(state.cards[card.id]))
+}
+
 export type SectionStat = {
   section: string
   total: number
   seen: number
   due: number
+  mastered: number
   mastery: number
 }
 
@@ -101,6 +113,7 @@ export function sectionStats(cards: Card[], state: ProgressState, now = new Date
       total: sectionCards.length,
       seen: seen.length,
       due: sectionCards.filter((card) => isDue(state.cards[card.id], now)).length,
+      mastered: sectionCards.filter((card) => isMastered(state.cards[card.id])).length,
       mastery,
     }
   })

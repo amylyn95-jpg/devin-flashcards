@@ -1,8 +1,11 @@
 import { describe, expect, it } from 'vitest'
 import deckData from './data/deck.json'
+import { learnInOrder, meetingFlow } from './sequences'
 import {
   dueCards,
   isDue,
+  isMastered,
+  masteredCards,
   masteryScore,
   newProgress,
   review,
@@ -37,6 +40,46 @@ describe('deck data', () => {
   it('has unique card ids', () => {
     const ids = new Set(deck.cards.map((card) => card.id))
     expect(ids.size).toBe(deck.cards.length)
+  })
+
+  it('teaches every non-reframe card with an explanation', () => {
+    const missing = deck.cards.filter(
+      (card) => card.section !== 'The 10 Reframes' && !card.explanation,
+    )
+    expect(missing.map((card) => card.id)).toEqual([])
+  })
+
+  it('has the eight meeting-flow cards', () => {
+    expect(deck.cards.filter((card) => card.section === 'Meeting Flow')).toHaveLength(8)
+  })
+})
+
+describe('study sequences', () => {
+  it('learns in deck order, starting at the first section', () => {
+    const ordered = learnInOrder(deck)
+    expect(ordered).toHaveLength(deck.cards.length)
+    expect(ordered[0].section).toBe(deck.sections[0])
+  })
+
+  it('runs the meeting flow from current state onwards', () => {
+    const flow = meetingFlow(deck)
+    expect(flow).toHaveLength(deck.cards.length)
+    expect(flow[0].front).toMatch(/Current state/i)
+    expect(flow.slice(0, 8).every((card) => card.section === 'Meeting Flow')).toBe(true)
+  })
+})
+
+describe('finished cards', () => {
+  it('only counts a card as finished once it is answered right repeatedly', () => {
+    let progress = review(newProgress(now), 'good', now)
+    expect(isMastered(progress)).toBe(false)
+    progress = review(progress, 'good', now)
+    progress = review(progress, 'good', now)
+    expect(isMastered(progress)).toBe(true)
+  })
+
+  it('never lists an unseen card as finished', () => {
+    expect(masteredCards(deck.cards, stateWith({}))).toEqual([])
   })
 })
 

@@ -1,6 +1,7 @@
 import { useMemo } from 'react'
 import type { Session } from '../App'
-import { dueCards, masteryScore, sectionStats, studyStreak, weakestCards } from '../srs'
+import { learnInOrder, meetingFlow, shuffle } from '../sequences'
+import { dueCards, isMastered, masteryScore, sectionStats, studyStreak, weakestCards } from '../srs'
 import type { Deck, ProgressState } from '../types'
 
 type Props = {
@@ -9,15 +10,6 @@ type Props = {
   dueCount: number
   weakCount: number
   onStart: (session: Session) => void
-}
-
-function shuffle<T>(items: T[]): T[] {
-  const copy = [...items]
-  for (let i = copy.length - 1; i > 0; i -= 1) {
-    const j = Math.floor(Math.random() * (i + 1))
-    ;[copy[i], copy[j]] = [copy[j], copy[i]]
-  }
-  return copy
 }
 
 export function HomeView({ deck, state, dueCount, weakCount, onStart }: Props) {
@@ -31,6 +23,15 @@ export function HomeView({ deck, state, dueCount, weakCount, onStart }: Props) {
   }, [deck, state])
   const streak = useMemo(() => studyStreak(state), [state])
   const seen = deck.cards.filter((card) => (state.cards[card.id]?.reviews ?? 0) > 0).length
+
+  const finished = useMemo(
+    () => deck.cards.filter((card) => isMastered(state.cards[card.id])),
+    [deck, state],
+  )
+  const remaining = useMemo(
+    () => stats.filter((stat) => stat.mastered < stat.total).sort((a, b) => a.mastery - b.mastery),
+    [stats],
+  )
 
   return (
     <div className="stack">
@@ -73,6 +74,29 @@ export function HomeView({ deck, state, dueCount, weakCount, onStart }: Props) {
           <button
             type="button"
             className="secondary"
+            onClick={() => onStart({ label: 'Learn in order', cards: learnInOrder(deck) })}
+          >
+            1 · Learn in order
+          </button>
+          <button
+            type="button"
+            className="secondary"
+            onClick={() => onStart({ label: 'Meeting flow', cards: meetingFlow(deck) })}
+          >
+            2 · Meeting flow
+          </button>
+          <button
+            type="button"
+            className="secondary"
+            onClick={() => onStart({ label: 'Mix it up', cards: shuffle(deck.cards) })}
+          >
+            3 · Mix it up
+          </button>
+        </div>
+        <div className="row">
+          <button
+            type="button"
+            className="secondary"
             disabled={weakCount === 0}
             onClick={() =>
               onStart({ label: 'Weakest cards', cards: weakestCards(deck.cards, state, 15) })
@@ -83,9 +107,7 @@ export function HomeView({ deck, state, dueCount, weakCount, onStart }: Props) {
           <button
             type="button"
             className="secondary"
-            onClick={() =>
-              onStart({ label: 'Quick 10', cards: shuffle(deck.cards).slice(0, 10) })
-            }
+            onClick={() => onStart({ label: 'Quick 10', cards: shuffle(deck.cards).slice(0, 10) })}
           >
             Quick 10 (random)
           </button>
@@ -101,42 +123,78 @@ export function HomeView({ deck, state, dueCount, weakCount, onStart }: Props) {
           >
             The 10 Reframes
           </button>
-          <button
-            type="button"
-            className="secondary"
-            onClick={() => onStart({ label: 'Whole deck', cards: shuffle(deck.cards) })}
-          >
-            Cram whole deck
-          </button>
         </div>
       </section>
 
-      <section className="stack">
-        <h2>By section</h2>
-        <ul className="section-list">
-          {stats.map((stat) => (
-            <li key={stat.section}>
+      <section className="board">
+        <div className="board-column">
+          <h2>
+            Finished <span className="count">{finished.length}</span>
+          </h2>
+          <p className="board-hint">Answered right twice in a row or better.</p>
+          {finished.length === 0 ? (
+            <p className="empty">Nothing yet — cards land here once you know them cold.</p>
+          ) : (
+            <>
+              <ul className="finished-list">
+                {finished.map((card) => (
+                  <li key={card.id}>
+                    <button
+                      type="button"
+                      className="finished-row"
+                      onClick={() => onStart({ label: card.section, cards: [card] })}
+                    >
+                      <span className="finished-front">{card.front}</span>
+                      <span className="finished-section">{card.section}</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
               <button
                 type="button"
-                className="section-row"
-                onClick={() =>
-                  onStart({
-                    label: stat.section,
-                    cards: deck.cards.filter((card) => card.section === stat.section),
-                  })
-                }
+                className="secondary"
+                onClick={() => onStart({ label: 'Finished cards', cards: shuffle(finished) })}
               >
-                <span className="section-name">{stat.section}</span>
-                <span className="bar">
-                  <span className="bar-fill" style={{ width: `${stat.mastery}%` }} />
-                </span>
-                <span className="section-meta">
-                  {stat.mastery}% · {stat.due} due · {stat.total} cards
-                </span>
+                Re-test all {finished.length}
               </button>
-            </li>
-          ))}
-        </ul>
+            </>
+          )}
+        </div>
+
+        <div className="board-column">
+          <h2>
+            Still to learn <span className="count">{remaining.length}</span>
+          </h2>
+          <p className="board-hint">Weakest categories first — tap one to study it.</p>
+          {remaining.length === 0 ? (
+            <p className="empty">Every category is finished. Keep the due reviews going.</p>
+          ) : (
+            <ul className="section-list">
+              {remaining.map((stat) => (
+                <li key={stat.section}>
+                  <button
+                    type="button"
+                    className="section-row"
+                    onClick={() =>
+                      onStart({
+                        label: stat.section,
+                        cards: deck.cards.filter((card) => card.section === stat.section),
+                      })
+                    }
+                  >
+                    <span className="section-name">{stat.section}</span>
+                    <span className="bar">
+                      <span className="bar-fill" style={{ width: `${stat.mastery}%` }} />
+                    </span>
+                    <span className="section-meta">
+                      {stat.mastered}/{stat.total} finished · {stat.due} due
+                    </span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
       </section>
     </div>
   )

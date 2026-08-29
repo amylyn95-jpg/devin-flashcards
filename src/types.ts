@@ -3,6 +3,8 @@ export type Card = {
   section: string
   number: number | null
   front: string
+  /** The teaching layer: what this actually means, in plain English. */
+  explanation: string | null
   answer: string
   remember: string | null
   redirect: string | null
