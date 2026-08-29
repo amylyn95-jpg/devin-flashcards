@@ -27,6 +27,8 @@ function cleanBlock(text) {
     .join('\n')
     .replace(/\*\*/g, '')
     .replace(/\n{3,}/g, '\n\n')
+    // Unwrap the source's hard line breaks so paragraphs reflow to the screen width.
+    .replace(/([^\n])\n(?!\n)(?!\s*(?:[-*>]\s|\d+[.)]\s))/g, '$1 ')
     .replace(/\n*-{3,}\s*$/, '')
     .trim()
 }

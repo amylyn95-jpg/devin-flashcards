@@ -20,7 +20,18 @@ description: How to run and end-to-end test the devin-flashcards Vite/React PWA 
   verify persistence.
 
 ## Useful behaviours to assert (src/srs.ts, src/components/StudyView.tsx)
-- Fresh deck: 67 cards / 16 sections; home shows "Review 67 due cards".
+- Fresh deck: check `src/data/deck.json` for the current count (75 cards / 17 sections as of
+  commit ddc7556, first section "Meeting Flow"); home shows "Review N due cards".
+- Home board: "Finished" = cards with `masteryScore >= 80` (src/srs.ts `isMastered`). Three
+  consecutive **Good** grades on a fresh card (55% → 70% → 85%) is the quickest way to move one
+  card into Finished; re-entering the same session from home each time works because a section /
+  sequence session lists all its cards regardless of due date.
+- "Still to learn" is sorted weakest-mastery-first, so a category you just studied jumps down the
+  list — don't mistake that reordering for a disappearing row.
+- Sequence buttons (src/sequences.ts): "1 · Learn in order" = deck.sections order,
+  "2 · Meeting flow" = hard-coded MEETING_FLOW_ORDER, "3 · Mix it up" = shuffle. To prove the
+  shuffle, start it 2-3 times and compare the first card.
+- Reveal order in StudyView: Explanation → "Answer — say this" → Remember → Redirect → Why.
 - Grade **Again** requeues the card at the end of the *session* queue, so the
   "N left" counter does NOT decrement; Hard/Good/Easy decrement it. Use a
   2-card section (e.g. "Multi-player") to prove the Again card actually reappears
@@ -34,6 +45,13 @@ description: How to run and end-to-end test the devin-flashcards Vite/React PWA 
   list legitimately contains cards that were never graded Again. Don't report that
   as a functional bug without checking `weakestCards` first.
 
+## Known text-rendering pitfall
+- `.field-value` (src/App.css) uses `white-space: pre-wrap` and the deck JSON keeps the hard
+  line wraps from `deck-source.md` / `deck-teaching.md`. Long fields (Explanation, Remember, Why)
+  therefore render with mid-sentence line breaks and orphan lines, which looks worst at 390px.
+  Check this visually on any deck-content change; the fix is either stripping single newlines
+  when building deck.json or dropping `pre-wrap` for those fields.
+
 ## Mobile viewport
 - Use Chrome DevTools device emulation at 390x844. `ctrl+shift+m` sent to the page
   window can be swallowed by Chrome UI — undock DevTools into its own window and
@@ -41,6 +59,9 @@ description: How to run and end-to-end test the devin-flashcards Vite/React PWA 
 - The DevTools screencast pane can pan horizontally and make content *look* clipped
   at the viewport edge. Before reporting overflow, confirm with
   `document.documentElement.scrollWidth` vs `clientWidth` (they should both be 390).
+- With DevTools undocked, a browser-console eval tool may evaluate against the DevTools window
+  itself (reports the DevTools width, e.g. 1600). If the numbers look wrong, fall back to a
+  visual check: scroll right inside the emulated frame and confirm nothing moves.
 
 ## Devin Secrets Needed
 - None.

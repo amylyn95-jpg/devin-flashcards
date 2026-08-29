@@ -28,9 +28,13 @@ export function HomeView({ deck, state, dueCount, weakCount, onStart }: Props) {
     () => deck.cards.filter((card) => isMastered(state.cards[card.id])),
     [deck, state],
   )
+  // Deck order, not weakest-first: the list should not reshuffle under you as you grade cards.
   const remaining = useMemo(
-    () => stats.filter((stat) => stat.mastered < stat.total).sort((a, b) => a.mastery - b.mastery),
-    [stats],
+    () =>
+      deck.sections
+        .flatMap((section) => stats.filter((stat) => stat.section === section))
+        .filter((stat) => stat.mastered < stat.total),
+    [deck, stats],
   )
 
   return (
@@ -165,7 +169,7 @@ export function HomeView({ deck, state, dueCount, weakCount, onStart }: Props) {
           <h2>
             Still to learn <span className="count">{remaining.length}</span>
           </h2>
-          <p className="board-hint">Weakest categories first — tap one to study it.</p>
+          <p className="board-hint">Tap a category to study it.</p>
           {remaining.length === 0 ? (
             <p className="empty">Every category is finished. Keep the due reviews going.</p>
           ) : (
